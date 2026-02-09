@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine?</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background-color: #ffd6e8;
+        background-image: 
+            radial-gradient(circle at 10% 20%, transparent 14px, #ff4d6d 15px, transparent 16px),
+            radial-gradient(circle at 70% 80%, transparent 14px, #ff4d6d 15px, transparent 16px),
+            radial-gradient(circle at 40% 50%, transparent 14px, #ff4d6d 15px, transparent 16px);
+        background-size: 120px 120px;
+        font-family: "Comic Sans MS", "Poppins", cursive;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        color: #d6336c;
+        margin-bottom: 30px;
+        font-size: 2.5rem;
+    }
+
+    .buttons {
+        position: relative;
+        height: 200px;
+    }
+
+    button {
+        padding: 12px 22px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        position: absolute;
+        transition: transform 0.3s;
+    }
+
+    #yes {
+        background-color: #ff4d6d;
+        color: white;
+        left: 20%;
+        top: 40%;
+    }
+
+    #no {
+        background-color: #adb5bd;
+        color: white;
+        left: 60%;
+        top: 40%;
+    }
+
+    #obvious {
+        background-color: #d6336c;
+        color: white;
+        position: static;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <div class="buttons">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+
+    <button id="obvious">Ye bhi koi puchne wali baat hai? 😌</button>
+</div>
+
+<script>
+    function moveButton(btn) {
+        const container = document.querySelector('.buttons');
+        const maxX = container.clientWidth - btn.offsetWidth;
+        const maxY = container.clientHeight - btn.offsetHeight;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    }
+
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+
+    yesBtn.addEventListener("mouseover", () => moveButton(yesBtn));
+    noBtn.addEventListener("mouseover", () => moveButton(noBtn));
+
+    document.getElementById("obvious").addEventListener("click", () => {
+        alert("I knew it! 💖 Happy Valentine’s Day!");
+    });
+</script>
+
+</body>
+</html>
